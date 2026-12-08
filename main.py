@@ -1,29 +1,34 @@
-"""One Line, Anyone: Advice for a Fresh Start.
+"""Advice for a Fresh Start — entry picker.
 
-One sentence, at most 120 characters: advice for someone starting over that they could act on that day. The program weighs candidates the way the brief does: actionable advice first, then warmth, then a specific insight, then freshness and rhythm.
+Goal: one sentence (<=120 chars incl. newline) someone starting over
+can act on today. Scored on concrete same-day actions (clean corner,
+honest list, small promise), warmth without cliché, and rhythm.
 """
 
 import os
 
 LIMIT = 120
 
-CANDIDATES = ['Every journey begins with a single step, so believe in yourself and keep going.', 'Start smaller than your pride wants: make the bed, answer one email, and let today be proof you can begin again.', 'Begin with the ten-minute thing you are least embarrassed by; momentum is kinder than motivation.', "You don't need a new life today: one clean corner, one honest list, one small promise kept before dinner."]
+CANDIDATES = [
+    "Every journey begins with a single step, so believe in yourself and keep going.",
+    "Start smaller than your pride wants: make the bed, answer one email, and let today be proof you can begin again.",
+    "Begin with the ten-minute thing you are least embarrassed by; momentum is kinder than motivation.",
+    "You don't need a new life today: one clean corner, one honest list, one small promise kept before dinner.",
+]
 
-# Concrete details the brief rewards, not moods.
-SPECIFIC = ['bed', 'email', 'corner', 'list', 'promise', 'dinner', 'ten-minute']
-# Signals the line really closes the loop / lands the twist.
-TRUE = ['today', 'kept', "don't need a new life"]
-# Generic filler the brief punishes.
-BAD = ['journey', 'believe in yourself', 'single step']
+SPECIFIC = ["bed", "email", "corner", "list", "promise", "dinner", "ten-minute"]
+TRUE = ["today", "kept", "don't need a new life"]
+BAD = ["journey", "believe in yourself", "single step"]
 
 
 def score(text):
+    # Same-day, doable actions beat motivational clichés.
     low = text.lower()
     points = 0
     points += 4 * sum(w in low for w in SPECIFIC)
     points += 4 * sum(w in low for w in TRUE)
     points -= 12 * sum(w in low for w in BAD)
-    if len(text) > LIMIT:
+    if len(text) + 1 > LIMIT:  # +1 for the trailing newline in entry.txt
         points -= 1000
     points -= abs(len(text) - 100) // 25
     return points
